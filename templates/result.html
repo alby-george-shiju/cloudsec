@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HybridML | Classification Report</title>
+    <style>
+:root {
+    --bg-main: #f8fafc;
+    --white: #ffffff;
+    --cobalt: #1e293b;
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --text-muted: #64748b;
+    --danger: #be123c;
+    --success: #047857;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.results-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Reusing Sidebar for consistency */
+.side-nav {
+    width: 260px;
+    background: var(--cobalt);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    position: fixed;
+    height: 100vh;
+}
+
+.nav-brand { font-weight: 800; font-size: 1.2rem; }
+.nav-brand span { color: var(--primary); }
+
+.logout-btn {
+    margin-top: auto;
+    text-decoration: none;
+    color: #fca5a5;
+    font-size: 0.85rem;
+    padding: 10px;
+    border: 1px solid rgba(252, 165, 165, 0.2);
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Report Layout */
+.content-wrapper {
+    margin-left: 260px;
+    flex: 1;
+    padding: 4rem 10%;
+}
+
+.report-container {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--bg-main);
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.report-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: #eff6ff;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.report-title h1 { color: var(--cobalt); margin-top: 0.5rem; }
+.report-title p { color: var(--text-muted); font-size: 0.9rem; }
+
+.timestamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Prediction Result Zone */
+.status-card {
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.danger-zone {
+    background: #fff1f2;
+    border: 1px solid #fda4af;
+    color: var(--danger);
+}
+
+.success-zone {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: var(--success);
+}
+
+.status-label {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.prediction-text {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+/* Confidence Metric */
+.metrics-card {
+    background: var(--bg-main);
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+}
+
+.metrics-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--cobalt);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.metrics-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.primary-action {
+    background: var(--cobalt);
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary-action:hover { background: var(--primary); }
+
+.secondary-action {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--cobalt);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.disclaimer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body class="results-body">
+    <nav class="side-nav">
+        <div class="nav-brand">HYBRID<span>SEC</span></div>
+        <div class="nav-meta">
+            <span class="status-dot"></span> Session Active
+        </div>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Terminate Session</a>
+    </nav>
+
+    <main class="content-wrapper">
+        <div class="report-container">
+            <header class="report-header">
+                <div class="report-title">
+                    <span class="report-id">REPORT_REF: #{{ range(1000, 9999) | random }}</span>
+                    <h1>Analysis Classification Report</h1>
+                    <p>Hybrid ML Inference Engine // Temporal Data Processing</p>
+                </div>
+                <div class="timestamp">
+                    APRIL 2026
+                </div>
+            </header>
+
+            <section class="result-display">
+                <div class="status-card {% if 'Malicious' in prediction or 'Incident' in prediction %}danger-zone{% else %}success-zone{% endif %}">
+                    <span class="status-label">Inference Outcome</span>
+                    <h2 class="prediction-text">{{ prediction }}</h2>
+                </div>
+
+                <div class="metrics-card">
+                    <div class="metrics-header">
+                        <span class="label">Model Confidence</span>
+                        <span class="percentage">{{ confidence }}%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" style="width: {{ confidence }}%;"></div>
+                    </div>
+                    <p class="metrics-note">Calculated using soft-max activation from the hybrid LSTM-RF layer.</p>
+                </div>
+            </section>
+
+            <section class="action-footer">
+                <div class="action-buttons">
+                    <a href="{{ url_for('index') }}" class="primary-action">New Telemetry Analysis</a>
+                    <a href="#" class="secondary-action" onclick="window.print()">Export PDF Report</a>
+                </div>
+                <p class="disclaimer">This classification is generated by an automated behavior-aware monitoring system. For critical cloud infrastructure changes, manual verification is recommended.</p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

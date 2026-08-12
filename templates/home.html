@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HybridML | Behavioral Cloud Security</title>
+    <style>
+        :root {
+    --white: #ffffff;
+    --paper-bg: #f8fafc;
+    --cobalt: #1e293b;
+    --primary: #2563eb;
+    --text-main: #334155;
+    --text-light: #64748b;
+    --accent-soft: #dbeafe;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--white);
+    color: var(--text-main);
+}
+
+/* Navbar */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--cobalt);
+}
+
+.logo span { color: var(--primary); }
+
+.menu a {
+    text-decoration: none;
+    color: var(--text-main);
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.cta-pill {
+    background: var(--primary);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+/* Split Hero */
+.split-hero {
+    display: flex;
+    padding: 8% 8%;
+    gap: 5%;
+    align-items: center;
+    background: linear-gradient(180deg, var(--white) 0%, var(--paper-bg) 100%);
+}
+
+.hero-left { flex: 1.2; }
+.hero-right { flex: 0.8; }
+
+.version-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    background: var(--accent-soft);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: var(--cobalt);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+}
+
+/* Abstract Code Card */
+.abstract-card {
+    background: var(--cobalt);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.code-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.code-header span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #475569;
+}
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    color: #94a3b8;
+    line-height: 2;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.primary-btn {
+    background: var(--cobalt);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-btn:hover { background: var(--primary); }
+
+.text-link {
+    margin-left: 2rem;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Props Section */
+.value-prop {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 5rem 8%;
+    gap: 3rem;
+}
+
+.label {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.prop-item h3 {
+    margin: 0.5rem 0;
+    color: var(--cobalt);
+}
+
+.prop-item p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.minimal-footer {
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid #f1f5f9;
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+    <nav class="top-nav">
+        <div class="logo">HYBRID<span>SEC</span></div>
+        <div class="menu">
+            <a href="#">Research Lab</a>
+            <a href="{{ url_for('login') }}">Sign In</a>
+            <a href="{{ url_for('register') }}" class="cta-pill">Request Demo</a>
+        </div>
+    </nav>
+
+    <header class="split-hero">
+        <div class="hero-left">
+            <div class="version-tag">Version 2.4 // Stable Release</div>
+            <h1>Behavior-Aware Cloud Monitoring</h1>
+            <p class="subtitle">Integrating <strong>Ensemble Random Forest</strong> with <strong>LSTM Sequences</strong> to secure cloud infrastructure through behavioral pattern recognition.</p>
+            
+            <div class="button-row">
+                <a href="{{ url_for('login') }}" class="primary-btn">Initialize Platform</a>
+                <a href="#" class="text-link">Read Documentation &rarr;</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="abstract-card">
+                <div class="code-header"><span></span><span></span><span></span></div>
+                <code>
+                    ML_MODEL: HYBRID_V2<br>
+                    STATUS: ACTIVE<br>
+                    THREAT_LEVEL: MINIMAL<br>
+                    LATENCY: 14ms
+                </code>
+            </div>
+        </div>
+    </header>
+
+    <section class="value-prop">
+        <div class="prop-item">
+            <span class="label">Architecture</span>
+            <h3>Dual-Layer ML</h3>
+            <p>Hybrid processing of static metadata and temporal flow sequences.</p>
+        </div>
+        <div class="prop-item">
+            <span class="label">Monitoring</span>
+            <h3>Behavioral Baselines</h3>
+            <p>Dynamic user profiling to catch anomalies that static rules miss.</p>
+        </div>
+        <div class="prop-item">
+            <span class="label">Security</span>
+            <h3>End-to-End Encryption</h3>
+            <p>Enterprise-grade hashing for all stored behavioral telemetry.</p>
+        </div>
+    </section>
+
+    <footer class="minimal-footer">
+        <p>&copy; 2026 HybridML Security Systems. Built for Cloud Resilience.</p>
+    </footer>
+</body>
+</html>
